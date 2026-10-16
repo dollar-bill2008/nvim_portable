@@ -3,6 +3,25 @@
 -- Every option here has a manual page. Note the quotes -- for options you need
 -- them:  :h 'relativenumber'   (without quotes, the help search finds nothing)
 
+-- Detect both Windows CRLF and Unix LF files. Prefer LF for new buffers;
+-- existing files retain their detected format when saved.
+vim.opt.fileformats = { "unix", "dos" }
+vim.opt.fileformat = "unix"
+
+-- Repair a buffer opened with literal carriage returns, including mixed line
+-- endings. Work in memory so unsaved edits survive; :write remains explicit.
+vim.api.nvim_create_user_command("FixLineEndings", function()
+    if vim.bo.buftype ~= "" or vim.bo.binary or not vim.bo.modifiable then
+        vim.notify("FixLineEndings requires an editable, non-binary file buffer", vim.log.levels.WARN)
+        return
+    end
+    local view = vim.fn.winsaveview()
+    vim.cmd([[keepjumps keeppatterns %s/\r\+$//e]])
+    vim.bo.fileformat = "unix"
+    vim.fn.winrestview(view)
+    vim.notify("Line endings normalized to LF in this buffer. Use :w to save.")
+end, { desc = "Remove trailing carriage returns and use LF line endings" })
+
 -- Line numbering. Relative numbers show distance from the cursor, which is
 -- exactly what motion counts like 5j or d3k operate on. Combined with
 -- 'number', the current line shows its true number while the rest show

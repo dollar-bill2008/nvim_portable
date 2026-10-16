@@ -253,6 +253,19 @@ happens to be that morning. Update deliberately with `:Lazy update`, test,
 then commit the changed lockfile; `git revert` plus `:Lazy restore` walks it
 back.
 
+### Visible `^M` characters
+
+The config detects both Windows (CRLF) and Unix (LF) line endings, and uses
+LF for new files. Normally, neither format displays `^M` characters. Mixed
+line endings or reading a CRLF file as Unix text can leave literal carriage
+returns in the buffer.
+
+Run `:FixLineEndings` to remove trailing carriage returns from the current
+buffer and select LF line endings, then `:w` to save. This preserves unsaved
+edits and does not reload the file or write other files. Restart Neovim after
+updating this config, or load the change in an existing session with
+`:lua dofile(vim.fn.stdpath('config') .. '/lua/config/options.lua')`.
+
 ### Keymaps
 
 Leader is `<space>`.

@@ -586,7 +586,25 @@ function Update-Plugins {
         Write-Warn 'Neovim not installed; skipping'
         return
     }
-    $out = Invoke-Native $nvimExe @('--headless', '+Lazy! install', '+Lazy! restore', '+qall')
+    # Lazy install rewrites the lockfile using already-installed versions too.
+    # Keep the input pins intact, then restore in a fresh process so Lazy reads
+    # those pins again rather than the lockfile it just generated.
+    $lockPath = Join-Path $scriptDir 'nvim\lazy-lock.json'
+    $lockBytes = [IO.File]::ReadAllBytes($lockPath)
+    $out = @()
+    try {
+        $out += Invoke-Native $nvimExe @('--headless', '+Lazy! install', '+qall')
+        if ($script:LastNativeExit -ne 0) {
+            throw "Plugin installation failed (exit $script:LastNativeExit)."
+        }
+        [IO.File]::WriteAllBytes($lockPath, $lockBytes)
+        $out += Invoke-Native $nvimExe @('--headless', '+Lazy! restore', '+qall')
+        if ($script:LastNativeExit -ne 0) {
+            throw "Plugin restore failed (exit $script:LastNativeExit)."
+        }
+    } finally {
+        [IO.File]::WriteAllBytes($lockPath, $lockBytes)
+    }
     $errors = $out | Select-String -Pattern '^E\d+:|Error' | Select-Object -First 5
     if ($errors) {
         Write-Warn 'plugin sync reported errors:'
