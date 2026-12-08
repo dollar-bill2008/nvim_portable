@@ -93,5 +93,24 @@ keymap.set("v", "K", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 -- replaced text clobbers the register, so you could only paste it once.
 keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste without clobbering register" })
 
+-- Manual folds on top of the automatic ones.
+--
+-- zf / zF create a fold and zd / zD / zE delete them, but Neovim only allows
+-- that when 'foldmethod' is manual or marker. options.lua sets indent and
+-- treesitter switches to expr, so these failed with E350 / E351. Switching the
+-- window to manual first keeps every fold it already has, so the automatic
+-- folds stay and you can add or remove your own. The window stays manual from
+-- then on: new code you type is not folded automatically until you reopen the
+-- file.
+for _, key in ipairs({ "zf", "zF", "zd", "zD", "zE" }) do
+    keymap.set({ "n", "x" }, key, function()
+        local method = vim.wo.foldmethod
+        if method ~= "manual" and method ~= "marker" then
+            vim.wo.foldmethod = "manual"
+        end
+        return key
+    end, { expr = true, desc = "Fold: " .. key .. " (switches window to manual folds)" })
+end
+
 -- Diagnostics for the current line in a floating window.
 keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })

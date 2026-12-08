@@ -361,8 +361,14 @@ folds fall back to indentation.
 | `zC` / `zO` | Close / open it and every fold nested inside |
 | `zM` / `zR` | Close / open every fold in the file |
 | `zj` / `zk` | Jump to the next / previous fold |
+| `zf` (visual) / `zf{motion}` | Create your own fold, e.g. `zfap` |
+| `zd` / `zE` | Delete the fold under the cursor / every fold |
 
 A closed fold shows its first line with normal syntax colours.
+
+Creating or deleting a fold by hand switches that window to manual folding.
+The folds it already has are kept. New code is folded automatically again
+once you reopen the file.
 
 ### Auto-pairs
 
