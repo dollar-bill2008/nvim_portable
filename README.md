@@ -344,6 +344,25 @@ Completion, via blink.cmp:
 `<CR>` deliberately does **not** accept a completion, so pressing Enter still
 inserts a newline rather than a suggestion you did not want.
 
+### Folding
+
+Code blocks can be collapsed. Files open fully unfolded; fold only when you
+want to.
+
+Where a treesitter parser is attached, folds follow the syntax tree, so a fold
+is a real function, class or block. Elsewhere, or before parsers have built,
+folds fall back to indentation.
+
+| Key | Action |
+| --- | --- |
+| `za` | Toggle the fold under the cursor |
+| `zc` / `zo` | Close / open the fold under the cursor |
+| `zC` / `zO` | Close / open it and every fold nested inside |
+| `zM` / `zR` | Close / open every fold in the file |
+| `zj` / `zk` | Jump to the next / previous fold |
+
+A closed fold shows its first line with normal syntax colours.
+
 ### Auto-pairs
 
 Brackets and quotes close as you type: `(` gives `()`, `"` gives `""`, typing

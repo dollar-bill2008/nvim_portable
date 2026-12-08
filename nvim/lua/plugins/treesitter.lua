@@ -1,4 +1,4 @@
--- nvim-treesitter: language-aware syntax highlighting and indentation.
+-- nvim-treesitter: language-aware syntax highlighting, indentation and folding.
 --
 -- Neovim's built-in highlighting is a regex engine, which guesses at structure.
 -- Treesitter parses the file into a real syntax tree, so a function name is
@@ -108,6 +108,12 @@ return {
                     -- Treesitter-aware indentation. Opt-in per buffer, and only
                     -- once highlighting succeeded, since both need the parser.
                     vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+
+                    -- Syntax-aware folds. [0][0] scopes the options to this
+                    -- buffer in this window, so other buffers keep the
+                    -- indent folding set in options.lua.
+                    vim.wo[0][0].foldmethod = "expr"
+                    vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
                 end
             end,
             desc = "Enable treesitter highlighting where a parser exists",

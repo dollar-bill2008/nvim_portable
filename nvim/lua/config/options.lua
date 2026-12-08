@@ -92,6 +92,23 @@ vim.opt.inccommand = "split"
 -- Highlight the line the cursor is on.
 vim.opt.cursorline = true
 
+-- Code folding (collapsing blocks): za toggles, zM closes all, zR opens all.
+--
+-- Indent-based folding is the fallback that works in every file. Where a
+-- treesitter parser is attached, plugins/treesitter.lua switches the window to
+-- syntax-aware folds instead, so a fold is a real function or class body
+-- rather than whatever happens to be indented.
+--
+-- foldlevel 99 opens every file fully unfolded; without it Neovim would open
+-- with every block already collapsed, which is never what you want.
+-- foldtext "" shows the first line of a closed fold with its normal syntax
+-- colours instead of the old "+-- 12 lines: ..." banner.
+vim.opt.foldmethod = "indent"
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldtext = ""
+vim.opt.fillchars:append({ fold = " " })
+
 -- Confirm on quit with unsaved changes rather than failing with an error.
 vim.opt.confirm = true
 
