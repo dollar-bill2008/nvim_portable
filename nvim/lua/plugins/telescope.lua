@@ -33,6 +33,21 @@ return {
     keys = {
         -- The <leader>f... group: f for find.
         { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find: files" },
+
+        -- Same, but including gitignored files: local config such as
+        -- settings.toml or .env is usually gitignored precisely because it is
+        -- per-machine, and <leader>ff cannot see it. file_ignore_patterns
+        -- below still keeps .venv, node_modules and the like out.
+        {
+            "<leader>fa",
+            function()
+                require("telescope.builtin").find_files({
+                    no_ignore = true,
+                    prompt_title = "Find Files (incl. gitignored)",
+                })
+            end,
+            desc = "Find: all files, incl. gitignored",
+        },
         { "<leader>fg", "<cmd>Telescope live_grep<cr>",  desc = "Find: text in project (grep)" },
         { "<leader>fb", "<cmd>Telescope buffers<cr>",    desc = "Find: open buffers" },
         { "<leader>fr", "<cmd>Telescope oldfiles<cr>",   desc = "Find: recent files" },

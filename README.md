@@ -275,6 +275,7 @@ Leader is `<space>`.
 | `<leader>e` | File tree: toggle |
 | `<leader>E` | File tree: reveal current file |
 | `<leader>ff` | Find files |
+| `<leader>fa` | Find all files, including gitignored ones (e.g. `settings.toml`) |
 | `<leader>fg` | Grep across project |
 | `<leader>fb` | Open buffers |
 | `<leader>fr` | Recent files |

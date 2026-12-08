@@ -63,7 +63,9 @@ return {
                 -- Show dotfiles. In this repo that includes .gitattributes
                 -- and .gitignore, which you do want to see.
                 hide_dotfiles = false,
-                hide_gitignored = true,
+                -- Show gitignored files too, dimmed. Hiding them made local
+                -- config like settings.toml impossible to open from the tree.
+                hide_gitignored = false,
                 hide_by_name = { ".git" },
             },
         },
